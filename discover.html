@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover fundraisers — MANYHANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+</head>
+<body data-page="discover">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section-tight" style="background:var(--pale-green); padding-bottom:40px;">
+      <div class="container">
+        <h1 class="display-lg">Discover fundraisers</h1>
+        <p class="lede mt-8">Every campaign here passed identity and evidence checks before it published.</p>
+
+        <div class="flex gap-12 mt-24" style="flex-wrap:wrap;" data-chip-group>
+          <button class="chip active" data-chip="all">All categories</button>
+          <button class="chip" data-chip="medical">Medical</button>
+          <button class="chip" data-chip="emergency">Emergency</button>
+          <button class="chip" data-chip="education">Education</button>
+          <button class="chip" data-chip="memorial">Memorial</button>
+          <button class="chip" data-chip="community">Community</button>
+          <button class="chip" data-chip="animals">Animals</button>
+          <button class="chip" data-chip="sports">Sports</button>
+          <button class="chip" data-chip="creative">Creative projects</button>
+          <button class="chip" data-chip="business">Business support</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <p class="text-soft mt-8" id="resultCount" style="margin-bottom:24px;"></p>
+        <div class="grid-4" id="discoverGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/render.js"></script>
+  <script>
+    renderInto("discoverGrid", CAMPAIGNS, campaignCardHTML);
+    document.getElementById("resultCount").textContent = CAMPAIGNS.length + " fundraisers, sorted by most recently active";
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

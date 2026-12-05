@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANYHANDS INVEST — Collective ownership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+</head>
+<body data-page="invest">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" style="padding-bottom:0;">
+      <div class="container" style="padding:72px 0 64px;">
+        <span class="pill pill-gold">MANYHANDS INVEST</span>
+        <h1 class="display-xl" style="color:var(--white); margin:20px 0 20px; max-width:16ch;">Own a piece of something too big to reach alone</h1>
+        <p class="lede" style="color:rgba(255,253,248,.78); max-width:580px;">Pool capital with other eligible investors into vehicles that hold real assets — property, growing businesses, and one audacious proposal to buy back a football club. Capital may be lost; nothing here is a guaranteed return.</p>
+        <div class="hero-ctas">
+          <a href="#catalogue" class="btn btn-gold btn-lg">See opportunities</a>
+          <a href="/how-it-works.html#invest" class="btn btn-outline-light btn-lg">How Invest works</a>
+        </div>
+        <div class="banner demo mt-32" style="max-width:640px;">
+          <strong>Prototype notice:</strong>&nbsp;every opportunity below is illustrative. No real subscriptions, licences, or regulatory approvals exist yet — this demonstrates the product, not a live offer.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogue">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:8px;">Opportunity catalogue</h2>
+        <p class="text-soft" style="margin-bottom:32px;">Each one discloses sponsor, instrument, fees, and risk before you can subscribe.</p>
+        <div class="grid-2" id="oppGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-tight" style="background:var(--pale-green);">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:40px; max-width:560px;">From interest to ownership</h2>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><h4>Register &amp; verify</h4><p>Confirm identity, residence, and investor eligibility before you see offering documents.</p></div>
+          <div class="step"><div class="n">02</div><h4>Review &amp; subscribe</h4><p>Read the risk disclosures, acknowledge them, and sign a subscription agreement.</p></div>
+          <div class="step"><div class="n">03</div><h4>Hold &amp; track</h4><p>Funds sit with regulated custody until closing. Your portfolio shows every stage.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <div class="info-card">
+          <h4 class="display-sm" style="margin-bottom:10px;">All-or-nothing closing</h4>
+          <p class="text-soft" style="font-size:.92rem; line-height:1.55;">If an offering doesn't reach its minimum, funds are returned under disclosed terms. No silent partial closings.</p>
+        </div>
+        <div class="info-card">
+          <h4 class="display-sm" style="margin-bottom:10px;">Regulated custody</h4>
+          <p class="text-soft" style="font-size:.92rem; line-height:1.55;">Subscriptions sit with an authorised custody or escrow partner until every closing condition is met.</p>
+        </div>
+        <div class="info-card">
+          <h4 class="display-sm" style="margin-bottom:10px;">No guaranteed returns</h4>
+          <p class="text-soft" style="font-size:.92rem; line-height:1.55;">Every opportunity carries real risk of loss. We show that plainly, every time — not in fine print.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/render.js"></script>
+  <script>
+    renderInto("oppGrid", OPPORTUNITIES, opportunityCardHTML);
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Fundraiser — MANYHANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+  <style>
+    .campaign-layout{ display:grid; grid-template-columns: 1.6fr 1fr; gap:48px; align-items:start; }
+    @media (max-width: 880px){ .campaign-layout{ grid-template-columns:1fr; } }
+    .cover-hero{ aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow:hidden; margin-bottom:28px; }
+    .donor-msg{ display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .donor-msg .av{ width:38px; height:38px; border-radius:50%; background:var(--pale-green); color:var(--forest-dark); display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+    .share-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  </style>
+</head>
+<body data-page="discover">
+  <div id="site-header"></div>
+
+  <main class="section-tight">
+    <div class="container campaign-layout">
+      <div>
+        <div class="cover-hero ph" id="coverEl" data-icon=""></div>
+        <span class="pill pill-outline" id="catPill"></span>
+        <h1 class="display-lg mt-16" id="titleEl"></h1>
+        <p class="text-soft mt-8" id="metaEl"></p>
+
+        <div class="divider"></div>
+
+        <h3 class="display-sm">The story</h3>
+        <p class="mt-16" style="line-height:1.7; max-width:62ch;" id="storyEl"></p>
+
+        <div class="divider"></div>
+
+        <h3 class="display-sm">Updates</h3>
+        <div class="info-card mt-16">
+          <div class="flex justify-between items-center">
+            <strong>Organizer posted an update</strong>
+            <span class="text-faint" style="font-size:.85rem;">3 days ago</span>
+          </div>
+          <p class="text-soft mt-8" style="line-height:1.6;">Thank you to everyone who's given so far — we're getting closer every day. We'll share a full update with receipts once the fund closes.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="display-sm">Supporters</h3>
+        <div class="mt-16" id="donorList">
+          <div class="donor-msg"><div class="av">JK</div><div><strong>Jade K.</strong><p class="text-soft" style="margin:2px 0 0;">Sending love from Austin. Keep going!</p></div></div>
+          <div class="donor-msg"><div class="av">—</div><div><strong>Anonymous</strong><p class="text-soft" style="margin:2px 0 0;">Donated $50</p></div></div>
+          <div class="donor-msg"><div class="av">PR</div><div><strong>Priya R.</strong><p class="text-soft" style="margin:2px 0 0;">Proud of this community. 🤝</p></div></div>
+        </div>
+        <a href="#" class="text-soft" style="font-size:.85rem; text-decoration:underline; display:inline-block; margin-top:16px;">Report this fundraiser</a>
+      </div>
+
+      <div class="sticky-panel">
+        <div class="info-card">
+          <div class="display-md mono-num" id="raisedEl"></div>
+          <p class="text-soft" id="goalEl" style="margin-bottom:16px;"></p>
+          <div class="progress"><div class="progress-fill" id="progressFillEl" data-percent="0"></div></div>
+          <p class="text-soft mt-8" style="font-size:.9rem;" id="donorCountEl"></p>
+
+          <a class="btn btn-primary btn-block btn-lg mt-24" id="donateLink">Donate now</a>
+          <div class="share-row">
+            <button class="btn btn-outline btn-sm" style="flex:1;">Copy link</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;">Share</button>
+          </div>
+
+          <div class="divider"></div>
+          <p class="text-soft" style="font-size:.85rem; line-height:1.6;">Organized by <strong id="organizerEl" style="color:var(--ink);"></strong> · <span id="relationEl"></span></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = params.get("slug") || CAMPAIGNS[0].slug;
+    const c = CAMPAIGNS.find((x) => x.slug === slug) || CAMPAIGNS[0];
+    document.getElementById("pageTitle").textContent = c.title + " — MANYHANDS";
+    document.getElementById("coverEl").className = "cover-hero ph ph-" + c.category;
+    document.getElementById("coverEl").setAttribute("data-icon", c.icon);
+    document.getElementById("catPill").textContent = c.categoryLabel;
+    document.getElementById("titleEl").textContent = c.title;
+    document.getElementById("metaEl").textContent = c.location;
+    document.getElementById("storyEl").textContent = c.story;
+    document.getElementById("raisedEl").textContent = fmtMoney(c.raised) + " raised";
+    document.getElementById("goalEl").textContent = "of " + fmtMoney(c.goal) + " goal";
+    document.getElementById("progressFillEl").setAttribute("data-percent", pct(c.raised, c.goal));
+    document.getElementById("donorCountEl").textContent = c.donors.toLocaleString() + " donors";
+    document.getElementById("organizerEl").textContent = c.organizer;
+    document.getElementById("relationEl").textContent = c.relation;
+    document.getElementById("donateLink").href = "/donate.html?slug=" + c.slug;
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

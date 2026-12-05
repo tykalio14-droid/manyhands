@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Opportunity — MANYHANDS INVEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+  <style>
+    .opp-layout{ display:grid; grid-template-columns:1.6fr 1fr; gap:48px; align-items:start; }
+    @media (max-width:880px){ .opp-layout{ grid-template-columns:1fr; } }
+    .opp-cover{ aspect-ratio:21/9; border-radius: var(--radius-lg); margin-bottom:28px; }
+    .kv{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+  </style>
+</head>
+<body data-page="invest">
+  <div id="site-header"></div>
+
+  <main class="section-tight">
+    <div class="container opp-layout">
+      <div>
+        <div class="opp-cover ph" id="coverEl"></div>
+        <span class="pill pill-forest" id="catPill"></span>
+        <h1 class="display-lg mt-16" id="titleEl"></h1>
+        <p class="text-soft mt-8" id="sponsorEl"></p>
+
+        <div class="divider"></div>
+        <h3 class="display-sm">About this opportunity</h3>
+        <p class="mt-16" style="line-height:1.7; max-width:62ch;" id="summaryEl"></p>
+
+        <div class="divider"></div>
+        <h3 class="display-sm">Key terms</h3>
+        <div class="mt-16">
+          <div class="kv"><span class="text-soft">Instrument</span><strong id="instrumentEl"></strong></div>
+          <div class="kv"><span class="text-soft">Target raise</span><strong id="targetEl"></strong></div>
+          <div class="kv"><span class="text-soft">Minimum pledge</span><strong id="minEl"></strong></div>
+          <div class="kv"><span class="text-soft">Status</span><strong id="statusEl"></strong></div>
+        </div>
+
+        <div class="banner mt-24">
+          <strong>Illustrative only:</strong>&nbsp;this opportunity has not been formally offered. No sponsor agreement, valuation, licence, or regulatory approval exists yet. This prototype uses simulated data.
+        </div>
+      </div>
+
+      <div class="sticky-panel">
+        <div class="info-card">
+          <h4 class="display-sm">Interested?</h4>
+          <p class="text-soft mt-8" style="font-size:.9rem;">Eligibility and identity checks happen before you see full offering documents.</p>
+          <a href="/invest-apply.html" class="btn btn-primary btn-block btn-lg mt-16">Review opportunity</a>
+          <p class="hint mt-16">Prototype uses fictional opportunities and simulated funds only.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = params.get("slug") || OPPORTUNITIES[0].slug;
+    const o = OPPORTUNITIES.find((x) => x.slug === slug) || OPPORTUNITIES[0];
+    document.getElementById("pageTitle").textContent = o.title + " — MANYHANDS INVEST";
+    document.getElementById("coverEl").className = "opp-cover ph ph-invest";
+    document.getElementById("catPill").textContent = o.category;
+    document.getElementById("titleEl").textContent = o.title;
+    document.getElementById("sponsorEl").textContent = "Sponsor: " + o.sponsor;
+    document.getElementById("summaryEl").textContent = o.summary;
+    document.getElementById("instrumentEl").textContent = o.instrument;
+    document.getElementById("targetEl").textContent = fmtMoney(o.target);
+    document.getElementById("minEl").textContent = fmtMoney(o.min);
+    document.getElementById("statusEl").textContent = o.status;
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

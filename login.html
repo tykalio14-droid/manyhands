@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — MANYHANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+  <style>
+    .auth-shell{ max-width: 420px; margin: 0 auto; }
+    .tab-row{ display:flex; gap:8px; background:var(--paper-raised); padding:6px; border-radius:999px; margin-bottom:32px; }
+    .tab-btn{ flex:1; padding:10px; border-radius:999px; border:none; background:none; font-weight:600; cursor:pointer; color:var(--ink-soft); }
+    .tab-btn.active{ background:var(--white); color:var(--ink); box-shadow: var(--shadow-soft); }
+    .or-divider{ display:flex; align-items:center; gap:12px; margin:24px 0; color:var(--ink-faint); font-size:.85rem; }
+    .or-divider::before, .or-divider::after{ content:''; flex:1; height:1px; background:var(--line); }
+  </style>
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <main class="section-tight">
+    <div class="container auth-shell">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabSignin">Sign in</button>
+        <button class="tab-btn" id="tabSignup">Create account</button>
+      </div>
+
+      <div id="panelSignin">
+        <h1 class="display-md">Welcome back</h1>
+        <p class="text-soft mt-8" style="margin-bottom:28px;">Sign in to track your donations, fundraisers, and investments.</p>
+        <form id="signinForm">
+          <div class="field"><label for="se">Email</label><input class="input" type="email" id="se" required></div>
+          <div class="field"><label for="sp">Password</label><input class="input" type="password" id="sp" required></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Sign in</button>
+        </form>
+        <div class="or-divider">or continue with</div>
+        <div class="flex gap-12">
+          <button class="btn btn-outline" style="flex:1;">Google</button>
+          <button class="btn btn-outline" style="flex:1;">Apple</button>
+        </div>
+      </div>
+
+      <div id="panelSignup" hidden>
+        <h1 class="display-md">Join MANYHANDS</h1>
+        <p class="text-soft mt-8" style="margin-bottom:28px;">One account for giving, fundraising, and investing.</p>
+        <form id="signupForm">
+          <div class="field"><label for="n">Full name</label><input class="input" id="n" required></div>
+          <div class="field"><label for="e">Email</label><input class="input" type="email" id="e" required></div>
+          <div class="field"><label for="p">Password</label><input class="input" type="password" id="p" required></div>
+          <div class="field"><label for="ctry">Country</label><select class="input" id="ctry"><option>Kenya</option><option>Nigeria</option><option>United Kingdom</option><option>United States</option></select></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Create account</button>
+        </form>
+        <p class="hint text-center mt-16">By continuing you agree to our terms and privacy notice.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    const tabSignin = document.getElementById("tabSignin");
+    const tabSignup = document.getElementById("tabSignup");
+    const panelSignin = document.getElementById("panelSignin");
+    const panelSignup = document.getElementById("panelSignup");
+    tabSignin.addEventListener("click", () => { tabSignin.classList.add("active"); tabSignup.classList.remove("active"); panelSignin.hidden = false; panelSignup.hidden = true; });
+    tabSignup.addEventListener("click", () => { tabSignup.classList.add("active"); tabSignin.classList.remove("active"); panelSignup.hidden = false; panelSignin.hidden = true; });
+    document.getElementById("signinForm").addEventListener("submit", (e) => { e.preventDefault(); location.href = "/dashboard.html"; });
+    document.getElementById("signupForm").addEventListener("submit", (e) => { e.preventDefault(); location.href = "/dashboard.html"; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The people's acquisition of Manchester United — MANYHANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+  <style>
+    .mu-hero{ background: var(--forest-dark); color:var(--white); position:relative; overflow:hidden; }
+    .mu-hero::before{ content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 85% 10%, rgba(217,143,43,.18), transparent 55%); }
+    .mu-hero .container{ position:relative; padding: 64px 0 56px; }
+    .mu-number{ font-family: var(--font-display); font-weight:700; font-size: clamp(3.2rem, 9vw, 7rem); line-height:.95; color: var(--gold-light); letter-spacing:-0.02em; }
+    .promise-card{ background: rgba(255,253,248,.07); border:1px solid var(--line-on-dark); border-radius: var(--radius-md); padding:24px; margin-top:28px; max-width:640px; }
+
+    .calc-wrap{ background: var(--white); border:1px solid var(--line); border-radius: var(--radius-lg); padding: 36px; display:grid; grid-template-columns: 1fr 1fr; gap:36px; align-items:center; }
+    @media (max-width:760px){ .calc-wrap{ grid-template-columns:1fr; } }
+    .calc-slider{ width:100%; accent-color: var(--forest); margin: 20px 0; }
+    .calc-result{ background: var(--pale-green); border-radius: var(--radius-md); padding:24px; }
+    .calc-result .big{ font-family:var(--font-display); font-weight:700; font-size:1.8rem; color:var(--forest-dark); }
+    .ref-table{ width:100%; border-collapse:collapse; font-size:.92rem; margin-top:16px; }
+    .ref-table td{ padding:8px 4px; border-bottom:1px solid var(--line); }
+    .ref-table td:last-child{ text-align:right; font-weight:600; }
+
+    .alloc-bar{ display:flex; height:40px; border-radius:999px; overflow:hidden; margin: 24px 0 16px; }
+    .alloc-legend{ display:flex; flex-wrap:wrap; gap:18px; font-size:.88rem; }
+    .alloc-legend .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
+
+    .timeline{ position:relative; }
+    .timeline-item{ display:grid; grid-template-columns: 56px 1fr; gap:20px; padding-bottom:28px; position:relative; }
+    .timeline-item::before{ content:''; position:absolute; left:27px; top:40px; bottom:-4px; width:2px; background:var(--line); }
+    .timeline-item:last-child::before{ display:none; }
+    .timeline-num{ width:56px; height:56px; border-radius:50%; background:var(--pale-green); color:var(--forest-dark); font-family:var(--font-display); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; z-index:1; }
+    .timeline-item.done .timeline-num{ background:var(--forest); color:#fff; }
+
+    .risk-row{ display:grid; grid-template-columns: 1fr 1.4fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+    @media (max-width:640px){ .risk-row{ grid-template-columns:1fr; gap:6px; } }
+  </style>
+</head>
+<body data-page="invest">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="mu-hero">
+      <div class="container">
+        <span class="pill pill-gold">The flagship proposal · illustrative, not an offer</span>
+        <h1 class="display-xl" style="color:var(--white); margin:22px 0 18px; max-width:18ch;">One club. Millions of owners. One shared ambition.</h1>
+        <p class="lede" style="color:rgba(255,253,248,.78); max-width:560px; margin-bottom:8px;">MANYHANDS is proposing to organize a global community of investors toward acquiring Manchester United — and running it with proportional ownership, an elected board, and manager-led football.</p>
+        <div class="mu-number mt-24">$7B</div>
+        <p style="color:rgba(255,253,248,.6); margin-top:4px;">illustrative global equity capital target, in US dollars</p>
+
+        <div class="promise-card">
+          <strong style="color:var(--gold-light);">Our founding promise</strong>
+          <p style="color:rgba(255,253,248,.82); margin-top:10px; line-height:1.6;">Every eligible investor whose capital is deployed at closing receives an economic interest proportional to their accepted investment. No founder receives a special controlling share class under the proposed model.</p>
+        </div>
+
+        <div class="banner demo mt-32" style="max-width:720px;">
+          <strong>Status:</strong>&nbsp;independent, exploratory proposal. No agreement with Manchester United or its shareholders is asserted. This is not an offer of securities, a valuation, or a request to transfer money. All terms are subject to legal, financial and regulatory review.
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE'D DO DIFFERENTLY -->
+    <section class="section">
+      <div class="container">
+        <h2 class="display-md" style="max-width:20ch; margin-bottom:40px;">What we'd do differently</h2>
+        <div class="grid-3" style="gap:20px;">
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Ownership</h4><p class="text-soft" style="font-size:.92rem;">Proportional economic ownership. No permanent founder veto.</p></div>
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Accountability</h4><p class="text-soft" style="font-size:.92rem;">Elected board, independent audit, published performance reports.</p></div>
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Football first</h4><p class="text-soft" style="font-size:.92rem;">Manager-led football — directors execute each manager's sporting vision.</p></div>
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Financial discipline</h4><p class="text-soft" style="font-size:.92rem;">No acquisition debt in the base case. Reinvest sustainably.</p></div>
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Supporter voice</h4><p class="text-soft" style="font-size:.92rem;">Formal consultation and protected heritage decisions.</p></div>
+          <div class="info-card"><h4 class="display-sm" style="margin-bottom:8px;">Women's football</h4><p class="text-soft" style="font-size:.92rem;">Dedicated leadership, budget, and performance plan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section-tight" style="background:var(--pale-green);">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:8px;">What would your pledge look like?</h2>
+        <p class="text-soft" style="margin-bottom:32px; max-width:60ch;">Illustrative only: if the vehicle issues one unit per US dollar and the full $7bn is subscribed, here's what a pledge could represent.</p>
+        <div class="calc-wrap">
+          <div>
+            <label for="pledgeInput" style="font-weight:600; font-size:.9rem;">Your illustrative pledge (USD)</label>
+            <input type="range" min="100" max="1000000" step="100" value="1000" class="calc-slider" id="pledgeSlider">
+            <input type="number" class="input" id="pledgeInput" value="1000" min="100">
+            <table class="ref-table">
+              <tr><td>$100</td><td>70,000,000 investors needed</td></tr>
+              <tr><td>$1,000</td><td>7,000,000 investors needed</td></tr>
+              <tr><td>$10,000</td><td>700,000 investors needed</td></tr>
+            </table>
+          </div>
+          <div class="calc-result">
+            <div class="text-soft" style="font-size:.85rem; margin-bottom:4px;">At full $7bn subscription, your pledge would represent</div>
+            <div class="big" id="calcUnits">1,000 units</div>
+            <div class="text-soft mt-8" style="font-size:.85rem;">illustrative HoldCo interest</div>
+            <div class="big mono-num" id="calcPct" style="color:var(--gold); font-size:1.1rem; margin-top:4px;">0.0000142857%</div>
+            <p class="hint mt-16">One unit, one economic entitlement, one vote — subject to lawful nominee arrangements. Not a direct Manchester United share, and not a guarantee of any ownership stake until closing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALLOCATION -->
+    <section class="section">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:8px;">Where the $7bn would go</h2>
+        <p class="text-soft" style="margin-bottom:8px; max-width:60ch;">Planning assumptions only — not verified club liabilities or agreed seller terms.</p>
+        <div class="alloc-bar" aria-hidden="true">
+          <div style="width:82.9%; background:var(--forest-dark);"></div>
+          <div style="width:7.1%; background:var(--forest);"></div>
+          <div style="width:7.9%; background:var(--forest-light);"></div>
+          <div style="width:2.1%; background:var(--gold);"></div>
+        </div>
+        <div class="alloc-legend">
+          <span><span class="dot" style="background:var(--forest-dark);"></span>Share purchase — $5.80bn</span>
+          <span><span class="dot" style="background:var(--forest);"></span>Debt settlement / refinancing — $0.50bn</span>
+          <span><span class="dot" style="background:var(--forest-light);"></span>Club liquidity &amp; investment reserve — $0.55bn</span>
+          <span><span class="dot" style="background:var(--gold);"></span>Transaction, legal, FX, contingency — $0.15bn</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE -->
+    <section class="section-tight" style="background:var(--forest-dark); color:var(--white);">
+      <div class="container">
+        <h2 class="display-md" style="color:var(--white); margin-bottom:8px;">Owners elect a board. The board runs the club.</h2>
+        <p style="color:rgba(255,253,248,.7); max-width:62ch; margin-bottom:32px;">Investors vote on reserved matters — not on lineups, transfers, or tactics. Nine proposed directors: five elected investor representatives, four independent, including an independent chair.</p>
+        <div class="grid-3" style="gap:16px;">
+          <div class="stat-tile" style="background:rgba(255,253,248,.06); border-color:var(--line-on-dark);">
+            <div class="label" style="color:var(--gold-light); font-weight:600; margin-bottom:6px;">Collective owners</div>
+            <div class="label" style="color:rgba(255,253,248,.7);">Elect and remove directors; vote on reserved matters</div>
+          </div>
+          <div class="stat-tile" style="background:rgba(255,253,248,.06); border-color:var(--line-on-dark);">
+            <div class="label" style="color:var(--gold-light); font-weight:600; margin-bottom:6px;">Board → CEO → CFO</div>
+            <div class="label" style="color:rgba(255,253,248,.7);">CEO delivers strategy; CFO owns budgets, cash and controls</div>
+          </div>
+          <div class="stat-tile" style="background:rgba(255,253,248,.06); border-color:var(--line-on-dark);">
+            <div class="label" style="color:var(--gold-light); font-weight:600; margin-bottom:6px;">Team managers</div>
+            <div class="label" style="color:rgba(255,253,248,.7);">Highest sporting authority for each team. Investors don't vote on tactics.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:8px;">The acquisition roadmap</h2>
+        <p class="text-soft" style="margin-bottom:32px; max-width:60ch;">Each phase gates the next. We don't collect investment capital until phase 5.</p>
+        <div class="timeline">
+          <div class="timeline-item done"><div class="timeline-num">1</div><div><h4 class="display-sm">Feasibility</h4><p class="text-soft mt-8" style="font-size:.92rem;">Appoint transaction counsel, financial advisers and regulated distribution partners; assess valuation and structure.</p></div></div>
+          <div class="timeline-item done"><div class="timeline-num">2</div><div><h4 class="display-sm">Interest</h4><p class="text-soft mt-8" style="font-size:.92rem;">Non-binding global registration of interest. No investment collection yet.</p></div></div>
+          <div class="timeline-item"><div class="timeline-num">3</div><div><h4 class="display-sm">Seller engagement</h4><p class="text-soft mt-8" style="font-size:.92rem;">Establish willingness to sell, transaction perimeter and indicative terms.</p></div></div>
+          <div class="timeline-item"><div class="timeline-num">4</div><div><h4 class="display-sm">Authorisation</h4><p class="text-soft mt-8" style="font-size:.92rem;">Prepare offering documents, jurisdiction eligibility and custody arrangements; secure approvals.</p></div></div>
+          <div class="timeline-item"><div class="timeline-num">5</div><div><h4 class="display-sm">Subscription</h4><p class="text-soft mt-8" style="font-size:.92rem;">Collect eligible capital only under authorised terms; verify funds and ownership.</p></div></div>
+          <div class="timeline-item"><div class="timeline-num">6</div><div><h4 class="display-sm">Closing</h4><p class="text-soft mt-8" style="font-size:.92rem;">Complete diligence, seller agreements, regulatory clearances and settlement.</p></div></div>
+          <div class="timeline-item"><div class="timeline-num">7</div><div><h4 class="display-sm">Transition</h4><p class="text-soft mt-8" style="font-size:.92rem;">Issue ownership statements, elect the board, and implement the first 100-day plan.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISKS -->
+    <section class="section-tight" style="background:var(--pale-green);">
+      <div class="container">
+        <h2 class="display-md" style="margin-bottom:24px;">Risks we're naming up front</h2>
+        <div class="risk-row" style="border-top:1px solid var(--line);"><strong>Seller refusal / valuation</strong><span class="text-soft">No claim of agreement; conditional offer and independent valuation.</span></div>
+        <div class="risk-row"><strong>Funding shortfall</strong><span class="text-soft">All-or-nothing closing threshold; no undisclosed leverage.</span></div>
+        <div class="risk-row"><strong>Regulatory refusal</strong><span class="text-soft">Country restrictions and licensed partners; no premature collection.</span></div>
+        <div class="risk-row"><strong>Illiquidity / losses</strong><span class="text-soft">Clear risk disclosure; no guaranteed exit or returns.</span></div>
+        <div class="risk-row"><strong>Governance capture</strong><span class="text-soft">Independent board, transparent elections and conflict rules.</span></div>
+        <div class="risk-row"><strong>Cybersecurity / fraud</strong><span class="text-soft">Independent custody, access controls and reconciliations.</span></div>
+      </div>
+    </section>
+
+    <!-- INTEREST FORM -->
+    <section class="section" id="interest">
+      <div class="container" style="max-width:560px;">
+        <h2 class="display-md text-center" style="margin-bottom:12px;">Register non-binding interest</h2>
+        <p class="text-soft text-center" style="margin-bottom:32px;">This is not an investment and no money changes hands. We'll contact you if and when a compliant offering is ready.</p>
+        <form id="interestForm" class="info-card">
+          <div class="field"><label for="iName">Name</label><input class="input" id="iName" required></div>
+          <div class="field"><label for="iEmail">Email</label><input class="input" type="email" id="iEmail" required></div>
+          <div class="field"><label for="iAmount">Illustrative amount you might consider</label><input class="input" id="iAmount" placeholder="$1,000"></div>
+          <button type="submit" class="btn btn-gold btn-block btn-lg">Register interest</button>
+        </form>
+        <div class="info-card text-center" id="interestSuccess" hidden>
+          <h3 class="display-sm">You're on the list</h3>
+          <p class="text-soft mt-8">We've recorded your non-binding interest. Nothing further happens until a compliant offering exists.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    const slider = document.getElementById("pledgeSlider");
+    const input = document.getElementById("pledgeInput");
+    const unitsEl = document.getElementById("calcUnits");
+    const pctEl = document.getElementById("calcPct");
+    const TARGET = 7000000000;
+
+    function updateCalc(val) {
+      val = Math.max(100, parseFloat(val) || 0);
+      const ownership = (val / TARGET) * 100;
+      unitsEl.textContent = Math.round(val).toLocaleString("en-US") + " units";
+      pctEl.textContent = ownership.toFixed(ownership < 0.001 ? 10 : 6).replace(/0+$/, "").replace(/\.$/, "") + "%";
+    }
+    slider.addEventListener("input", () => { input.value = slider.value; updateCalc(slider.value); });
+    input.addEventListener("input", () => { if (+input.value <= 1000000) slider.value = input.value; updateCalc(input.value); });
+    updateCalc(1000);
+
+    document.getElementById("interestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.hidden = true;
+      document.getElementById("interestSuccess").hidden = false;
+    });
+  </script>
+</body>
+</html>

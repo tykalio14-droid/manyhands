@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your activity — MANYHANDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/emblem.png">
+</head>
+<body data-page="dashboard">
+  <div id="site-header"></div>
+
+  <main class="section-tight">
+    <div class="container">
+      <div class="banner demo mt-8" style="margin-bottom:28px;">
+        <strong>Demo mode:</strong>&nbsp;you're viewing a sample account with simulated activity. Nothing here reflects a real balance.
+      </div>
+
+      <div class="flex justify-between items-center" style="flex-wrap:wrap; gap:16px; margin-bottom:32px;">
+        <div>
+          <h1 class="display-md">Hi, Asha</h1>
+          <p class="text-soft mt-8">Here's everything tied to your account.</p>
+        </div>
+        <a href="/fund-start.html" class="btn btn-primary">Start a fundraiser</a>
+      </div>
+
+      <div class="dash-shell">
+        <nav class="dash-nav">
+          <a href="#" class="active">Activity</a>
+          <a href="#">Donation history</a>
+          <a href="#">Investment portfolio</a>
+          <a href="#">Saved fundraisers</a>
+          <a href="#">Payout settings</a>
+          <a href="#">Profile &amp; verification</a>
+          <a href="#">Support tickets</a>
+        </nav>
+
+        <div>
+          <div class="grid-3" style="margin-bottom:40px;">
+            <div class="stat-tile"><div class="num">$340</div><div class="label">total donated</div></div>
+            <div class="stat-tile"><div class="num">$1,000</div><div class="label">committed to Invest</div></div>
+            <div class="stat-tile"><div class="num">6</div><div class="label">fundraisers supported</div></div>
+          </div>
+
+          <h3 class="display-sm" style="margin-bottom:16px;">Recent activity</h3>
+          <div class="table-row head">
+            <span>Description</span><span class="hide-mobile">Type</span><span>Amount</span><span>Status</span>
+          </div>
+          <div class="table-row">
+            <span>Send the Eldoret Youth FC to Nationals</span><span class="hide-mobile text-soft">Donation</span><span>$50.00</span><span class="pill pill-forest">Settled</span>
+          </div>
+          <div class="table-row">
+            <span>Nairobi Riverside Logistics Park</span><span class="hide-mobile text-soft">Investment</span><span>$1,000.00</span><span class="pill pill-gold">Pending closing</span>
+          </div>
+          <div class="table-row">
+            <span>Celebrate the life of Grandma Wanjiru</span><span class="hide-mobile text-soft">Donation</span><span>$25.00</span><span class="pill pill-forest">Settled</span>
+          </div>
+          <div class="table-row">
+            <span>A community kitchen for Mathare Valley</span><span class="hide-mobile text-soft">Donation</span><span>$100.00</span><span class="pill pill-forest">Settled</span>
+          </div>
+          <div class="table-row">
+            <span>Help Amara get the surgery she needs</span><span class="hide-mobile text-soft">Donation</span><span>$165.00</span><span class="pill pill-forest">Settled</span>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="display-sm" style="margin-bottom:16px;">Saved fundraisers</h3>
+          <div class="grid-3" id="savedGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/data.js"></script>
+  <script src="/js/render.js"></script>
+  <script>
+    renderInto("savedGrid", CAMPAIGNS.slice(4, 7), campaignCardHTML);
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
