@@ -21,7 +21,7 @@
 
       <div class="flex justify-between items-center" style="flex-wrap:wrap; gap:16px; margin-bottom:32px;">
         <div>
-          <h1 class="display-md">Hi, Asha</h1>
+          <h1 class="display-md" id="greeting">Hi there</h1>
           <p class="text-soft mt-8">Here's everything tied to your account.</p>
         </div>
         <a href="/fund-start.html" class="btn btn-primary">Start a fundraiser</a>
@@ -66,7 +66,8 @@
           </div>
 
           <div class="divider"></div>
-          <h3 class="display-sm" style="margin-bottom:16px;">Saved fundraisers</h3>
+          <h3 class="display-sm" style="margin-bottom:16px;">Your fundraisers</h3>
+          <p class="text-soft" id="noCampaignsMsg" style="display:none;">You haven't started a fundraiser yet.</p>
           <div class="grid-3" id="savedGrid"></div>
         </div>
       </div>
@@ -74,11 +75,23 @@
   </main>
 
   <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/campaigns-api.js"></script>
   <script src="/js/data.js"></script>
   <script src="/js/render.js"></script>
-  <script>
-    renderInto("savedGrid", CAMPAIGNS.slice(4, 7), campaignCardHTML);
-  </script>
   <script src="/js/main.js"></script>
+  <script>
+    (async () => {
+      const user = await requireAuth();
+      if (!user) return;
+      document.getElementById("greeting").textContent = "Hi, " + (user.user_metadata?.full_name?.split(" ")[0] || "there");
+
+      const mine = await fetchMyCampaigns();
+      document.getElementById("noCampaignsMsg").style.display = mine.length ? "none" : "block";
+      renderInto("savedGrid", mine, campaignCardHTML);
+    })();
+  </script>
 </body>
 </html>

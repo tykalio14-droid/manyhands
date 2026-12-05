@@ -78,25 +78,38 @@
 
   <div id="site-footer"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/campaigns-api.js"></script>
   <script src="/js/data.js"></script>
   <script>
-    const params = new URLSearchParams(location.search);
-    const slug = params.get("slug") || CAMPAIGNS[0].slug;
-    const c = CAMPAIGNS.find((x) => x.slug === slug) || CAMPAIGNS[0];
-    document.getElementById("pageTitle").textContent = c.title + " — MANYHANDS";
-    document.getElementById("coverEl").className = "cover-hero ph ph-" + c.category;
-    document.getElementById("coverEl").setAttribute("data-icon", c.icon);
-    document.getElementById("catPill").textContent = c.categoryLabel;
-    document.getElementById("titleEl").textContent = c.title;
-    document.getElementById("metaEl").textContent = c.location;
-    document.getElementById("storyEl").textContent = c.story;
-    document.getElementById("raisedEl").textContent = fmtMoney(c.raised) + " raised";
-    document.getElementById("goalEl").textContent = "of " + fmtMoney(c.goal) + " goal";
-    document.getElementById("progressFillEl").setAttribute("data-percent", pct(c.raised, c.goal));
-    document.getElementById("donorCountEl").textContent = c.donors.toLocaleString() + " donors";
-    document.getElementById("organizerEl").textContent = c.organizer;
-    document.getElementById("relationEl").textContent = c.relation;
-    document.getElementById("donateLink").href = "/donate.html?slug=" + c.slug;
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const slug = params.get("slug");
+      const c = slug && await fetchCampaignBySlug(slug);
+      if (!c) {
+        document.querySelector(".campaign-layout").innerHTML =
+          '<p class="text-soft">This fundraiser couldn\'t be found — it may have been removed or is no longer live.</p>';
+        return;
+      }
+      document.getElementById("pageTitle").textContent = c.title + " — MANYHANDS";
+      document.getElementById("coverEl").className = "cover-hero ph ph-" + c.category;
+      document.getElementById("coverEl").setAttribute("data-icon", c.icon);
+      document.getElementById("catPill").textContent = c.category_label;
+      document.getElementById("titleEl").textContent = c.title;
+      document.getElementById("metaEl").textContent = c.location;
+      document.getElementById("storyEl").textContent = c.story;
+      document.getElementById("raisedEl").textContent = fmtMoney(c.raised) + " raised";
+      document.getElementById("goalEl").textContent = "of " + fmtMoney(c.goal) + " goal";
+      const p = pct(c.raised, c.goal);
+      const fillEl = document.getElementById("progressFillEl");
+      fillEl.setAttribute("data-percent", p);
+      fillEl.style.width = p + "%";
+      document.getElementById("donorCountEl").textContent = (c.donors || 0).toLocaleString() + " donors";
+      document.getElementById("organizerEl").textContent = c.organizer || "";
+      document.getElementById("relationEl").textContent = c.relation || "";
+      document.getElementById("donateLink").href = "/donate.html?slug=" + c.slug;
+    })();
   </script>
   <script src="/js/main.js"></script>
 </body>

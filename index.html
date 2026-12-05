@@ -158,11 +158,17 @@
 
   <div id="site-footer"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/campaigns-api.js"></script>
   <script src="/js/data.js"></script>
   <script src="/js/render.js"></script>
   <script>
-    const trending = [...CAMPAIGNS].sort((a, b) => pct(b.raised, b.goal) - pct(a.raised, a.goal)).slice(0, 4);
-    renderInto("trendingGrid", trending, campaignCardHTML);
+    (async () => {
+      const live = await fetchLiveCampaigns();
+      const trending = live.sort((a, b) => pct(b.raised, b.goal) - pct(a.raised, a.goal)).slice(0, 4);
+      renderInto("trendingGrid", trending, campaignCardHTML);
+    })();
   </script>
   <script src="/js/main.js"></script>
 </body>

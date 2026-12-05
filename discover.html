@@ -44,11 +44,17 @@
 
   <div id="site-footer"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/campaigns-api.js"></script>
   <script src="/js/data.js"></script>
   <script src="/js/render.js"></script>
   <script>
-    renderInto("discoverGrid", CAMPAIGNS, campaignCardHTML);
-    document.getElementById("resultCount").textContent = CAMPAIGNS.length + " fundraisers, sorted by most recently active";
+    (async () => {
+      const live = await fetchLiveCampaigns();
+      renderInto("discoverGrid", live, campaignCardHTML);
+      document.getElementById("resultCount").textContent = live.length + " fundraisers, sorted by most recently active";
+    })();
   </script>
   <script src="/js/main.js"></script>
 </body>

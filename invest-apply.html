@@ -17,68 +17,16 @@
   <main class="section-tight">
     <div class="container wizard-shell">
       <h1 class="display-md" style="margin-bottom:8px;">Review this opportunity</h1>
-      <p class="text-soft" style="margin-bottom:36px;">A simulated walkthrough of eligibility, risk, and subscription. No real funds move.</p>
+      <p class="text-soft" style="margin-bottom:36px;">Subscriptions aren't open yet — here's where things stand.</p>
 
-      <div class="wizard-head">
-        <div class="wz-step active"><div class="wz-dot">1</div><div class="wz-label">Eligibility</div></div>
-        <div class="wz-line"></div>
-        <div class="wz-step"><div class="wz-dot">2</div><div class="wz-label">Risk</div></div>
-        <div class="wz-line"></div>
-        <div class="wz-step"><div class="wz-dot">3</div><div class="wz-label">Subscribe</div></div>
-        <div class="wz-line"></div>
-        <div class="wz-step"><div class="wz-dot">4</div><div class="wz-label">Confirm</div></div>
+      <div class="banner demo mt-24">
+        <strong>Payments aren't live yet.</strong>&nbsp;MANYHANDS INVEST is still a prototype — no subscription, licence, or regulatory approval exists yet, so there's nothing to sign up for here. We're finishing the legal and payment work before any real subscription can be accepted.
       </div>
-
-      <div data-wz-panel class="wizard-panel">
-        <div class="field"><label for="icountry">Country of residence</label><select class="input" id="icountry"><option>Kenya</option><option>Nigeria</option><option>United Kingdom</option><option>United States</option></select></div>
-        <div class="field">
-          <label class="radio-card"><input type="checkbox" checked><span><span class="t">I meet applicable investor eligibility requirements</span><span class="d">Verified against jurisdiction-specific rules in the full release.</span></span></label>
-        </div>
-        <div class="wizard-nav"><span></span><button class="btn btn-primary" data-wz-next>Continue</button></div>
-      </div>
-
-      <div data-wz-panel class="wizard-panel" hidden>
-        <div class="banner"><strong>Read before continuing:</strong>&nbsp;capital may be lost in full. There is no guaranteed return, no guaranteed exit, and no instant withdrawal.</div>
-        <div class="field mt-24">
-          <label class="radio-card"><input type="checkbox"><span><span class="t">I understand I may lose some or all of my capital</span></span></label>
-        </div>
-        <div class="field">
-          <label class="radio-card"><input type="checkbox"><span><span class="t">I understand this is illiquid — no secondary market exists</span></span></label>
-        </div>
-        <div class="field">
-          <label class="radio-card"><input type="checkbox"><span><span class="t">I've read the offering summary and risk factors</span></span></label>
-        </div>
-        <div class="wizard-nav"><button class="btn btn-outline" data-wz-back>Back</button><button class="btn btn-primary" data-wz-next>Continue</button></div>
-      </div>
-
-      <div data-wz-panel class="wizard-panel" hidden>
-        <div class="field"><label for="pledgeAmt">Subscription amount (USD)</label><input class="input" id="pledgeAmt" type="number" placeholder="1000" value="1000"></div>
-        <div class="field">
-          <label>Funding source <span class="text-faint" style="font-weight:400;">(sandbox)</span></label>
-          <div class="input-group"><input class="input" placeholder="Card number" value="4242 4242 4242 4242"><input class="input" style="max-width:90px;" placeholder="MM/YY" value="12/29"></div>
-        </div>
-        <p class="hint">Funds are held in simulated custody until a closing condition is met — never released on acceptance alone.</p>
-        <div class="wizard-nav"><button class="btn btn-outline" data-wz-back>Back</button><button class="btn btn-primary" id="submitSub">Sign &amp; subscribe</button></div>
-      </div>
-
-      <div data-wz-panel class="wizard-panel text-center" hidden>
-        <div style="width:72px; height:72px; border-radius:50%; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-size:2rem;">✓</div>
-        <h2 class="display-md">Subscription recorded</h2>
-        <p class="text-soft mt-16">This simulated subscription now sits in holding until closing conditions are met. Track it anytime from your portfolio.</p>
-        <a href="/dashboard.html" class="btn btn-primary btn-lg mt-24">View your portfolio</a>
-      </div>
+      <a href="/invest.html" class="btn btn-outline btn-block mt-24">Back to the opportunity catalogue</a>
     </div>
   </main>
 
   <div id="site-footer"></div>
-  <script src="/js/data.js"></script>
   <script src="/js/main.js"></script>
-  <script>
-    document.getElementById("submitSub")?.addEventListener("click", () => {
-      document.querySelectorAll("[data-wz-panel]").forEach((p, i) => (p.hidden = i !== 3));
-      document.querySelectorAll(".wz-step").forEach((s, i) => { s.classList.toggle("done", i < 3); s.classList.toggle("active", i === 3); });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
-  </script>
 </body>
 </html>

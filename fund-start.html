@@ -150,14 +150,39 @@
 
   <div id="site-footer"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/campaigns-api.js"></script>
   <script src="/js/data.js"></script>
   <script src="/js/main.js"></script>
   <script>
-    document.querySelector("[data-wz-submit-page]")?.addEventListener("click", () => {
-      document.querySelectorAll(".wizard-panel").forEach((p) => (p.hidden = true));
-      document.querySelector(".wizard-head").style.display = "none";
-      document.getElementById("submittedPanel").hidden = false;
-      window.scrollTo({ top: 0, behavior: "instant" });
+    (async () => { await requireAuth(); })();
+
+    document.querySelector("[data-wz-submit-page]")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const agree = document.getElementById("agreeTerms");
+      if (agree && !agree.checked) {
+        agree.closest(".field").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await createCampaign({
+          title: document.getElementById("title").value || "Untitled fundraiser",
+          category: document.getElementById("category").value,
+          country: document.getElementById("country").value,
+          goal: parseFloat(document.getElementById("goalAmt").value) || 0,
+          story: document.getElementById("story").value || "",
+        });
+        document.querySelectorAll(".wizard-panel").forEach((p) => (p.hidden = true));
+        document.querySelector(".wizard-head").style.display = "none";
+        document.getElementById("submittedPanel").hidden = false;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } catch (err) {
+        alert(err.message || "Couldn't submit your fundraiser — please try again.");
+        btn.disabled = false;
+      }
     });
   </script>
 </body>
