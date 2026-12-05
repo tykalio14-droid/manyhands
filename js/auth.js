@@ -16,6 +16,16 @@ async function signIn(email, password) {
   return data;
 }
 
+async function signInWithGoogle() {
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + "/dashboard.html" },
+  });
+  if (error) throw error;
+  // On success this redirects the whole page to Google, then back — nothing
+  // else to do here.
+}
+
 async function signOut() {
   await supabaseClient.auth.signOut();
 }

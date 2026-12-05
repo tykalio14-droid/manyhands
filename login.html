@@ -38,10 +38,7 @@
           <button type="submit" class="btn btn-primary btn-block btn-lg">Sign in</button>
         </form>
         <div class="or-divider">or continue with</div>
-        <div class="flex gap-12">
-          <button class="btn btn-outline" style="flex:1;">Google</button>
-          <button class="btn btn-outline" style="flex:1;">Apple</button>
-        </div>
+        <button class="btn btn-outline btn-block google-btn">Continue with Google</button>
       </div>
 
       <div id="panelSignup" hidden>
@@ -60,6 +57,8 @@
           <p class="text-soft mt-8">We've sent a confirmation link to finish setting up your account. Click it, then come back and sign in.</p>
         </div>
         <p class="hint text-center mt-16" id="signupTerms">By continuing you agree to our terms and privacy notice.</p>
+        <div class="or-divider" id="signupOrDivider">or continue with</div>
+        <button class="btn btn-outline btn-block google-btn" id="signupGoogleBtn">Continue with Google</button>
       </div>
     </div>
   </main>
@@ -107,12 +106,24 @@
         } else {
           document.getElementById("signupForm").hidden = true;
           document.getElementById("signupTerms").hidden = true;
+          document.getElementById("signupOrDivider").hidden = true;
+          document.getElementById("signupGoogleBtn").hidden = true;
           document.getElementById("signupCheckEmail").hidden = false;
         }
       } catch (err) {
         errEl.textContent = err.message || "Couldn't create your account — please try again.";
         errEl.style.display = "block";
       }
+    });
+
+    document.querySelectorAll(".google-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await signInWithGoogle();
+        } catch (err) {
+          alert(err.message || "Couldn't start Google sign-in — please try again.");
+        }
+      });
     });
   </script>
 </body>
